@@ -3,7 +3,7 @@ import time
 
 a = time.time()
 
-IAM_TOKEN = "t1.9euelZrIlYyejZmJyJSdy5HMlc2Ziu3rnpWayo6SzJOemcyYx5TNlJGJy4rl9PcbLHpR-e8fSx213fT3W1p3UfnvH0sdtc3n9euelZqci5rHk5uels_IlpqSlIyPyO_8xeuelZqci5rHk5uels_IlpqSlIyPyA.4QnYiNqXJ4Nsm1LXzipuxEMqGvtq7dlMlkIGPhUWgW7033qciBUI7y9smHf_VP91RnuqcyfEyas55RVc_vXGCg"
+IAM_TOKEN = "t1.9euelZrLnJCXkpKdjY_KkZmTjsickO3rnpWayo6SzJOemcyYx5TNlJGJy4rl8_c_fXVR-e8WWw08_d3z938rc1H57xZbDTz9zef1656VmpPHj5aem8aSmY6WlJqKyJee7_zF656VmpPHj5aem8aSmY6WlJqKyJee.lI3h_fn8pL_kc2mF8RTqI0dXQ1pmqjNpr13BoNI_a7S2-jLxK-Oe-TXko-mRZk12S8T1fP0HQLViZgWDeinsDA"
 folder_id = 'b1gf24jc852vuk865bh4'
 target_language = 'ru'
 texts = ["finally"]
