@@ -7,7 +7,7 @@ import requests
 import json
 
 # Ваш IAM-токен
-IAM_TOKEN = "t1.9euelZrLnJCXkpKdjY_KkZmTjsickO3rnpWayo6SzJOemcyYx5TNlJGJy4rl8_c_fXVR-e8WWw08_d3z938rc1H57xZbDTz9zef1656VmpPHj5aem8aSmY6WlJqKyJee7_zF656VmpPHj5aem8aSmY6WlJqKyJee.lI3h_fn8pL_kc2mF8RTqI0dXQ1pmqjNpr13BoNI_a7S2-jLxK-Oe-TXko-mRZk12S8T1fP0HQLViZgWDeinsDA"
+IAM_TOKEN = "t1.9euelZqdnMfJys-dls-Sx5fGmJyVl-3rnpWayo6SzJOemcyYx5TNlJGJy4rl8_cIGGtR-e8MG04Q_t3z90hGaFH57wwbThD-zef1656VmpCZk4ySkpyJk5KPjpudk5SY7_zF656VmpCZk4ySkpyJk5KPjpudk5SY.LyjMEAzlmjJZ2CvvDCBP00KWeD7ucqSKc6DKzWyhuZgJWL1FkbRDGPCxk97I9M8EPfcRSBOqYrhbbmsLtS3zAA"
 
 # Ваш идентификатор каталога
 folder_id = 'b1gf24jc852vuk865bh4'
@@ -48,7 +48,6 @@ def OCR(file_path):
 
     # Отправка запроса
     response = requests.post(url, json=body_content, headers=headers)
-
     # Записываем ответ в output.json
     file_output_path = "output.json"
     with open(file_output_path, "w") as output_file:
@@ -61,8 +60,11 @@ def text_from_json(file_path):
     with open(file_path, "rb") as file:
         file_content = file.read()
         # Преобразовываем JSON-строку в словарь
-        data = json.loads(file_content)
-        full_text_value = data["result"]["textAnnotation"]["fullText"]
+        try:
+            data = json.loads(file_content)
+            full_text_value = data["result"]["textAnnotation"]["fullText"]
+        except UnicodeDecodeError:
+            full_text_value = "Ошибка распознования  "
         print(full_text_value)
         return full_text_value
 
@@ -126,6 +128,7 @@ def on_press(key):
         print('\ntranslated_text:  ',translated_text )
 
         show_text_in_window(translated_text)
+        # show_text_in_window(translated_text_full)
 
 
 
