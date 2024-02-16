@@ -2,20 +2,33 @@ from Config.data import IAM_TOKEN, folder_id
 import json
 import requests
 
-def from_recognized_text_to_json(file_path):
+def from_recognized_text_to_json(file_path, x):
     file_path = 'output.json'
     with open(file_path, "rb") as file:
         file_content = file.read()
         # Преобразовываем JSON-строку в словарь
         try:
             data = json.loads(file_content)
-            full_text_value = data["result"]["textAnnotation"]["fullText"]
+            # data["result"]["textAnnotation"]["fullText"] - Полный текст
+            # data['result']['textAnnotation']['blocks'][-1]['lines'][0]['text']  - Текст нижней строки
+            text_value = only_one_word(data, x)
         except UnicodeDecodeError:
-            full_text_value = "Ошибка распознования  "
-        print(full_text_value)
-        return full_text_value
+            text_value = "Ошибка распознования  "
+        return text_value
 
 
+def only_one_word(data, x):
+    ind_res = -1
+    words_in_line = []
+    for i in data['result']['textAnnotation']['blocks'][-1]['lines'][0]['words']:
+        x_new = i["boundingBox"]['vertices'][0]['x']
+        word_new = i["text"]
+        if int(x_new) < x:
+            ind_res += 1
+        words_in_line.append([x_new, word_new])
+    if ind_res == -1:
+        ind_res = 0
+    return words_in_line[ind_res][1]
 
 def translate_text(text):
     target_language = 'ru'
@@ -37,9 +50,6 @@ def translate_text(text):
                              headers=headers
                              )
 
-    print(response.text)
-
-    st = response.text.find('"text": ') + len('"text": "')
-    fin = response.text.find('",\n   "detec') - 2
-    print(response.text[st:fin])
-    return response.text[st:fin]
+    dict_after_translate = json.loads(response.text)
+    text = dict_after_translate['translations'][0]['text']
+    return text

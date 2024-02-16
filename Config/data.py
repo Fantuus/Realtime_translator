@@ -3,3 +3,8 @@ IAM_TOKEN = "t1.9euelZrHyJnHzYzHnsaalY3MjZaPz-3rnpWayo6SzJOemcyYx5TNlJGJy4rl8_dj
 
 # Ваш идентификатор каталога
 folder_id = 'b1gf24jc852vuk865bh4'
+
+
+# Ширина и высота окна для распознования текста в пикселях
+recognition_width = 200
+recognition_height = 50
