@@ -2,7 +2,11 @@ import base64
 import requests
 import json
 from Config.data import IAM_TOKEN, folder_id
+from flask import current_app
 
+def some_function(app):
+    with app.app_context():
+        app.logger.info('logger is work')
 def encode_file(file_path):
     with open(file_path, "rb") as file:
         file_content = file.read()

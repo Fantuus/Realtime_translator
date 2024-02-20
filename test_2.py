@@ -1,37 +1,28 @@
-import json
+from flask import Flask
+from pynput import keyboard
+import threading
+import Test_3  # Импортируем модуль с другими функциями
 
-file_path = 'output.json'
-with open(file_path, "rb") as file:
-    file_content = file.read()
-    # Преобразовываем JSON-строку в словарь
+app = Flask(__name__)
+
+@app.route('/')
+def index():
+    return 'Привет, мир!'
+
+def on_press(key):
     try:
-        data = json.loads(file_content)
-        # data['result']['textAnnotation']['blocks'][-1]['lines'][0]['text']  - Текст нижней строки
-        x = 200
-        ind_res = -1
+        if key == keyboard.Key.f2:
+            app.logger.info('Клавиша "a" была нажата!')
+            Test_3.some_function(app)
+    except AttributeError:
+        pass
 
-        words_in_line = []
-        for i in data['result']['textAnnotation']['blocks'][-1]['lines'][0]['words']:
-            x_new = i["boundingBox"]['vertices'][0]['x']
-            word_new = i["text"]
-            if int(x_new) < x:
-                ind_res += 1
-            words_in_line.append([x_new, word_new])
-            print(words_in_line[-1])
-        print()
-        print(words_in_line[ind_res][1])
-        full_text_value = data["result"]["textAnnotation"]["fullText"]
-    except UnicodeDecodeError:
-        full_text_value = "Ошибка распознования  "
-    print(full_text_value)
+def run_flask():
+    app.run(debug=True)
 
+if __name__ == '__main__':
+    app_thread = threading.Thread(target=run_flask)
+    app_thread.start()
 
-
-
-
- #
- # [{"boundingBox":{"vertices":[{"x":"90","y":"30"},{"x":"90","y":"42"},{"x":"132","y":"42"},{"x":"132","y":"30"}]},    "text":"Python",
- #  {"boundingBox":{"vertices":[{"x":"136","y":"30"},{"x":"136","y":"42"},{"x":"180","y":"42"},{"x":"180","y":"30"}]},"text":"Backend",
- #  {"boundingBox":{"vertices":[{"x":"185","y":"30"},{"x":"185","y":"42"},{"x":"224","y":"42"},{"x":"224","y":"30"}]},"text":"Yandex",
- #  {"boundingBox":{"vertices":[{"x":"229","y":"30"},{"x":"229","y":"42"},{"x":"255","y":"42"},{"x":"255","y":"30"}]},"text":"Prep",}]
- #
+    with keyboard.Listener(on_press=on_press) as listener:
+        listener.join()
