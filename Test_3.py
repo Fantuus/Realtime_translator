@@ -1,5 +1,8 @@
-# other_module.py
+from Dictionary.Edit_dictionary import add_pair_words
 
-def some_function(app):
-    with app.app_context():
-        app.logger.info('Это логгер Flask из другого модуля!')
+
+file_path = 'Dictionary/En-Ru_dictionary.json'
+key = "elephant"
+val = "слон"
+
+add_pair_words(key,val, file_path)

@@ -11,7 +11,11 @@ from Routes.Text_recognition import OCR
 from Routes.Text_processing_and_translation import from_recognized_text_to_json, translate_text
 from Routes.Display_translation import show_text_in_window
 from Config.data import recognition_width, recognition_height
+from Dictionary.Edit_dictionary import add_pair_words, del_pair_words, print_en_ru_dict, already_translated_before
 
+
+file_path_screen = 'my_screenshot.png'
+file_path_dictionary = 'Dictionary/En-Ru_dictionary.json'
 
 app = Flask(__name__)
 
@@ -25,12 +29,11 @@ def on_press(key):
         from Calibration import Manual_calibration
     if key == keyboard.Key.f2:
         x, y = pyautogui.position()
-        file_path = 'my_screenshot.png'
         # im2 = pyautogui.screenshot(file_path, region=(x - 80, y - 25, 160, 25))
-        im2 = pyautogui.screenshot(file_path, region=(x - recognition_width//2, y - recognition_height, recognition_width, recognition_height))
+        im2 = pyautogui.screenshot(file_path_screen, region=(x - recognition_width//2, y - recognition_height, recognition_width, recognition_height))
 
         app.logger.info('Начинается распознование текста')
-        file_json_output_path = OCR(file_path)
+        file_json_output_path = OCR(file_path_screen)
         print('\nfile_json_output_path:  ', file_json_output_path)
 
 
@@ -38,12 +41,21 @@ def on_press(key):
         text_value = from_recognized_text_to_json(file_json_output_path, x - (x - recognition_width//2))
         print('\ntext_value:  ',text_value )
 
-        app.logger.info('Начинается перевод')
-        translated_text = translate_text(text_value)
-        print('\ntranslated_text:  ',translated_text )
+        translated_text = already_translated_before(text_value, file_path_dictionary)
+        if translated_text == None:
+            app.logger.info('Начинается перевод')
+            translated_text = translate_text(text_value)
+            print('\ntranslated_text:  ',translated_text )
+        else:
+            app.logger.info('Слово найдено в базе словаря')
+            print('\ntranslated_text:  ', translated_text)
 
         app.logger.info('Начинается вывод перевода на экран')
         show_text_in_window(translated_text)
+
+        if text_value != "Ошибка распознования  ":
+            add_pair_words(text_value, translated_text, file_path_dictionary)
+
         # show_text_in_window(translated_text_full)
 
 
