@@ -1,20 +1,21 @@
 import tkinter as tk
-import asyncio
-class Window():
-    def show_text_in_window(self):
-        text = 'Привет Мир'
-        root = tk.Tk()
-        font = ("Helvetica", 20)
-        label = tk.Label(root, text=text, font=font)
-        label.pack()
-        self.label = label
-        root.attributes("-topmost", True)
-        root.mainloop()
 
-    def update_text_in_window(self, text):
-        self.label.config(text=text)
+def get_window_size(window):
+    width = window.winfo_width()
+    height = window.winfo_height()
+    frame_width = window.winfo_rootx() - window.winfo_x()
+    frame_height = window.winfo_rooty() - window.winfo_y()
+    total_width = width + 2 * frame_width
+    total_height = height + frame_height
+    return total_width, total_height
 
-def print_letters():
-    for i in range(100000):
-        print(i)
+# Создаем окно
+root = tk.Tk()
+root.title("Пример окна")
+root.update()
+# Узнаем полный размер окна
+window_size = get_window_size(root)
+print("Полный размер окна:", window_size)
 
+# Запускаем главный цикл обработки событий
+root.mainloop()

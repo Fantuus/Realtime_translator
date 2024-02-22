@@ -25,7 +25,7 @@ def del_pair_words(key, file_path):
 
 
 def print_en_ru_dict(file_path):
-    en_ru_dict = load_dictionary()
+    en_ru_dict = load_dictionary(file_path)
     print()
     for key, val in en_ru_dict.items():
         print(key, val)
@@ -37,3 +37,17 @@ def already_translated_before(key, file_path):
         return en_ru_dict[key]
     else:
         return None
+
+def values_from_dictionary(file_path):
+    en_ru_dict = load_dictionary(file_path)
+    values = list(en_ru_dict.values())
+    return values
+
+def old_world_to_the_end_of_dictionary(key, value, file_path): #для корректной работы колёсиком мыши
+    en_ru_dict = load_dictionary(file_path)
+    if key in en_ru_dict:
+        en_ru_dict.pop(key)
+        en_ru_dict[key] = value
+    save_dictionary(en_ru_dict, file_path)
+
+

@@ -12,6 +12,7 @@ def on_press(key):
         thread1 = threading.Thread(target=wind.show_text_in_window)
         # Запускаем поток
         thread1.start()
+    print(wind.label)
 
 
 def on_scroll(x, y, dx, dy):
@@ -20,6 +21,7 @@ def on_scroll(x, y, dx, dy):
         thread3.start()
     else: #up
         wind.update_text_in_window('Новый текст f4')
+    print(wind.label)
 
 def run_flask():
     app.run(debug=True)

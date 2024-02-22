@@ -1,18 +1,17 @@
 import pyautogui
 import time
-from pynput import keyboard
+from pynput import keyboard, mouse
 import tkinter as tk
 import base64
 import requests
 import json
 from flask import Flask
 import threading
-from Routes.Text_recognition import OCR
-from Routes.Text_processing_and_translation import from_recognized_text_to_json, translate_text
-from Routes.Display_translation import show_text_in_window
+from Routes.all_in_one_by_press_tratslate import translate
+from Routes.all_in_one_by_scroll import change_word_by_scroll
 from Config.data import recognition_width, recognition_height
 from Dictionary.Edit_dictionary import add_pair_words, del_pair_words, print_en_ru_dict, already_translated_before
-
+from Routes.Display_translation import Window, destroy_window
 
 file_path_screen = 'my_screenshot.png'
 file_path_dictionary = 'Dictionary/En-Ru_dictionary.json'
@@ -28,48 +27,43 @@ def on_press(key):
     if key == keyboard.Key.f4:
         from Calibration import Manual_calibration
     if key == keyboard.Key.f2:
-        x, y = pyautogui.position()
-        # im2 = pyautogui.screenshot(file_path, region=(x - 80, y - 25, 160, 25))
-        im2 = pyautogui.screenshot(file_path_screen, region=(x - recognition_width//2, y - recognition_height, recognition_width, recognition_height))
-
-        app.logger.info('Начинается распознование текста')
-        file_json_output_path = OCR(file_path_screen)
-        print('\nfile_json_output_path:  ', file_json_output_path)
+        thread_translate = threading.Thread(target=translate, args=(app, file_path_screen, file_path_dictionary, wind,))
+        thread_translate.start()
 
 
-        app.logger.info('Начинается обработка всего распознанного теста')
-        text_value = from_recognized_text_to_json(file_json_output_path, x - (x - recognition_width//2))
-        print('\ntext_value:  ',text_value )
 
-        translated_text = already_translated_before(text_value, file_path_dictionary)
-        if translated_text == None:
-            app.logger.info('Начинается перевод')
-            translated_text = translate_text(text_value)
-            print('\ntranslated_text:  ',translated_text )
-        else:
-            app.logger.info('Слово найдено в базе словаря')
-            print('\ntranslated_text:  ', translated_text)
+def on_click(x, y, button, pressed):
+    if button == mouse.Button.middle:
+        # destroy_window(wind)
+        thread_destroy = threading.Thread(target=destroy_window, args=(wind,))
+        thread_destroy.start()
+def on_scroll(x, y, dx, dy):
+    print(dy)
+    thread_scroll = threading.Thread(target=change_word_by_scroll, args=(app, file_path_dictionary, wind, dy,))
+    thread_scroll.start()
 
-        app.logger.info('Начинается вывод перевода на экран')
-        show_text_in_window(translated_text)
-
-        if text_value != "Ошибка распознования  ":
-            add_pair_words(text_value, translated_text, file_path_dictionary)
-
-        # show_text_in_window(translated_text_full)
 
 
 def run_flask():
     app.run(debug=True)
 
-
+def run_listner_keyboard():
+    # Обработка клавиатурных событий в основном потоке
+    with keyboard.Listener(on_press=on_press) as listener:
+        listener.join()
+def run_listner_mouse():
+    with mouse.Listener(on_click=on_click, on_scroll=on_scroll) as listener:
+        listener.join()
 
 
 if __name__ == '__main__':
-    # Flask запускается в главном потоке
-    app_thread = threading.Thread(target=run_flask)
-    app_thread.start()
+    wind = Window()
+    # Flask запускается в отдельном потоке
+    thread_app = threading.Thread(target=run_flask)
+    thread_app.start()
 
-    # Обработка клавиатурных событий в дополнительном потоке
-    with keyboard.Listener(on_press=on_press) as listener:
-        listener.join()
+    thread_keyboard = threading.Thread(target=run_listner_keyboard)
+    thread_keyboard.start()
+
+    thread_mouse = threading.Thread(target=run_listner_mouse)
+    thread_mouse.start()
