@@ -1,13 +1,20 @@
-import json
+import tkinter as tk
+import asyncio
+class Window():
+    def show_text_in_window(self):
+        text = 'Привет Мир'
+        root = tk.Tk()
+        font = ("Helvetica", 20)
+        label = tk.Label(root, text=text, font=font)
+        label.pack()
+        self.label = label
+        root.attributes("-topmost", True)
+        root.mainloop()
 
-file_path = 'En-Ru_dictionary.json'
-with open(file_path, 'r', encoding='utf-8') as file:
-    a = json.load(file)
-print(a)
-a["boow"] = "лук5"
-print(a)
-with open(file_path, 'w', encoding='utf-8') as f:
-    json.dump(a, f,ensure_ascii=False)
+    def update_text_in_window(self, text):
+        self.label.config(text=text)
 
+def print_letters():
+    for i in range(100000):
+        print(i)
 
-# {"hello" :  "привет", "cat" :  "кот"}
