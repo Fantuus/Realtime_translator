@@ -1,13 +1,14 @@
 import pyautogui
 import threading
-from Config.data import recognition_width, recognition_height
 from Routes.Text_recognition import OCR
 from Routes.Text_processing_and_translation import from_recognized_text_to_json, translate_text
 from Dictionary.Edit_dictionary import add_pair_words, already_translated_before, values_from_dictionary, old_world_to_the_end_of_dictionary
+from Config.Edit_window_characteristics import auto_calibration, get_recognition_width_height, get_recognition_x_0_y_0
 
-
-def translate(app, file_path_screen, file_path_dictionary, wind):
+def translate(app, file_path_chararter, file_path_screen, file_path_dictionary, wind):
+    auto_calibration(app, file_path_chararter) #Если это самый первый запуск
     x, y = pyautogui.position()
+    recognition_width, recognition_height = get_recognition_width_height(file_path_chararter)
     # im2 = pyautogui.screenshot(file_path, region=(x - 80, y - 25, 160, 25))
     im2 = pyautogui.screenshot(file_path_screen, region=(
     x - recognition_width // 2, y - recognition_height, recognition_width, recognition_height))

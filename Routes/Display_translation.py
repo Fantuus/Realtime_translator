@@ -1,8 +1,11 @@
 import tkinter as tk
 import pyautogui
+from Config.Edit_window_characteristics import get_recognition_x_0_y_0, save_recognition_x_0_y_0
+from pympler import asizeof
 
 class Window():
-    def __init__(self):
+    def __init__(self, file_path_chararter):
+        self.file_path_chararter = file_path_chararter
         self.label = None
         self.root = None
         self.text = None
@@ -20,8 +23,13 @@ class Window():
             root.attributes("-topmost", True)
             root.attributes('-toolwindow', True)
             root.title("")
+            x, y = get_recognition_x_0_y_0(self.file_path_chararter)
+            root.geometry(f"+{x}+{y}")
             self.root = root
+            root.protocol("WM_DELETE_WINDOW", lambda: destroy_window(self))
+
             root.mainloop()
+            #Добавить последние координаты x_0  y_0
             self.label = None
             self.root = None
             self.text = None
@@ -56,7 +64,9 @@ def bool_cursor_inside_window(wind):
 def destroy_window(wind):
     if wind.label != None:
         if bool_cursor_inside_window(wind):
+            x_0, y_0, total_width, total_height = wind.get_window_coordinates()
+            save_recognition_x_0_y_0(x_0,y_0, wind.file_path_chararter)
             wind.label = None
             wind.text = None
-            wind.root.destroy()
+            wind.root.destroy()  #закрытие нажатием колёсиком дальше не идёт и потом калибровка f4 не работает
             wind.root = None

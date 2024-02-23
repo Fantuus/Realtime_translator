@@ -12,7 +12,10 @@ from Routes.all_in_one_by_scroll import change_word_by_scroll
 from Config.data import recognition_width, recognition_height
 from Dictionary.Edit_dictionary import add_pair_words, del_pair_words, print_en_ru_dict, already_translated_before
 from Routes.Display_translation import Window, destroy_window
+from Calibration.Manual_calibration import Calibrat
+from Config.Edit_window_characteristics import auto_calibration
 
+file_path_chararter = 'Config/window_characteristics.json'
 file_path_screen = 'my_screenshot.png'
 file_path_dictionary = 'Dictionary/En-Ru_dictionary.json'
 
@@ -24,21 +27,24 @@ def index():
 
 
 def on_press(key):
+    if key == keyboard.Key.f3:
+        thread_auto_calibration = threading.Thread(target=auto_calibration, args=(app, file_path_chararter,), kwargs={'forcibly': True})
+        thread_auto_calibration.start()
     if key == keyboard.Key.f4:
-        from Calibration import Manual_calibration
+        thread_calibration = threading.Thread(target=calibra.calibration, args=(app,))
+        thread_calibration.start()
     if key == keyboard.Key.f2:
-        thread_translate = threading.Thread(target=translate, args=(app, file_path_screen, file_path_dictionary, wind,))
+        thread_translate = threading.Thread(target=translate, args=(app, file_path_chararter, file_path_screen, file_path_dictionary, wind,))
         thread_translate.start()
 
 
 
 def on_click(x, y, button, pressed):
-    if button == mouse.Button.middle:
+    if button == mouse.Button.middle and pressed:
         # destroy_window(wind)
         thread_destroy = threading.Thread(target=destroy_window, args=(wind,))
         thread_destroy.start()
 def on_scroll(x, y, dx, dy):
-    print(dy)
     thread_scroll = threading.Thread(target=change_word_by_scroll, args=(app, file_path_dictionary, wind, dy,))
     thread_scroll.start()
 
@@ -57,7 +63,8 @@ def run_listner_mouse():
 
 
 if __name__ == '__main__':
-    wind = Window()
+    wind = Window(file_path_chararter)
+    calibra = Calibrat(file_path_chararter, file_path_screen)
     # Flask запускается в отдельном потоке
     thread_app = threading.Thread(target=run_flask)
     thread_app.start()
