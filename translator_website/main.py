@@ -12,33 +12,40 @@ app = Flask(__name__)
 @app.route('/')
 def index():
     dictionary = load_dictionary(file_path_dictionary)
-    return render_template('example.html', dictionary=dictionary)
+    len_dict = len(dictionary)
+    return render_template('example.html', dictionary=dictionary, len_dict=len_dict)
 
 @app.route('/process_form', methods=['POST'])
 def process_form():
     add_word_en = request.form.get('add_word')
     delete_word_en = request.form.get('delete_word')
     action = request.form.get('action')
+    print_add = ''
+    print_del = ''
 
     if action == 'add':
         add_word_en = only_lower_english(add_word_en)
         if add_word_en == "":
-            print("Некорректный ввод")
+            print_add = "Некорректный ввод"
         else:
             translated_word = translate_text(add_word_en)
             add_pair_words(add_word_en, translated_word, file_path_dictionary)
-            print(f'Добавлено: {add_word_en} - {translated_word}')
+            print_add = f'Добавлено: {add_word_en} - {translated_word}'
+        print(print_add)
 
     elif action == 'delete':
         dictionary = load_dictionary(file_path_dictionary)
         if delete_word_en in dictionary:
             del_pair_words(delete_word_en, file_path_dictionary)
-            print(f'Удалено: {delete_word_en} - {dictionary[delete_word_en]}')
+            print_del = f'Удалено: {delete_word_en} - {dictionary[delete_word_en]}'
         else:
-            print("Не найдено")
+            print_del = "Не найдено"
+        print(print_del)
+
 
     dictionary = load_dictionary(file_path_dictionary)
-    return render_template('example.html', dictionary=dictionary)
+    len_dict = len(dictionary)
+    return render_template('example.html', dictionary=dictionary, len_dict=len_dict)
 
 if __name__ == '__main__':
     app.run(debug=True)

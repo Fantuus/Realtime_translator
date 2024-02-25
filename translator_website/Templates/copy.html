@@ -1,25 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Flask App</title>
+</head>
+<body>
+    <form action="/process_form" method="post">
 
-<h1 style="text-align: center;"><font size="7">Словарь</font></h1>
-<p align="center"><font size="5">Всего слов: ххх&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;<font style="background-color:#33ff66;">Добавить слово</font>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <font style="background-color:#ff6666;">Удалить слово</font>&nbsp; &nbsp; &nbsp; &nbsp;&nbsp;</font>&nbsp; &nbsp;&nbsp;<input name="training" type="button" value="Тренировка">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp;</p>
-<p align="center"><input name="add_word" type="text">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp;<input name="delete_word" type="text"></p>
-<p align="center"><font size="4">&nbsp; &nbsp; &nbsp; &nbsp; Слово добавлено&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; Слово удалено&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp;</font></p>
-<table align="center" border="1" cellpadding="10" cellspacing="3" style="width: 400px">
-	<thead>
-		<tr>
-			<th scope="col"><font size="5">English</font></th>
-			<th scope="col"><font size="5">Русский</font></th>
-		</tr>
-	</thead>
-	<tbody>
-		<tr>
-			<td style="text-align: center;"><font size="4">one</font></td>
-			<td style="text-align: center;"><font size="4">один</font></td>
-		</tr>
-		<tr>
-			<td style="text-align: center;"><font size="4">two</font></td>
-			<td style="text-align: center;"><font size="4">два</font></td>
-		</tr>
-	</tbody>
-</table>
-<p>&nbsp;</p>
+        <p align="center">
+            <input name="add_word" type="text" placeholder="English">
+            <button type="submit" name="action" value="add" onclick="showMessage('addMessage')">Add</button>
+            &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+            <input name="delete_word" type="text" placeholder="English">
+            <button type="submit" name="action" value="delete" onclick="showMessage('deleteMessage')">Delete</button>
+        </p>
+        <p id="addMessage" align="center"><font size="4" color="white">Слово добавлено</font></p>
+    </form>
+    <table align="center" border="1" cellpadding="10" cellspacing="3" style="width: 400px">
+        <thead>
+            <tr>
+                <th scope="col"><font size="5">English</font></th>
+                <th scope="col"><font size="5">Русский</font></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in dictionary %}
+                <tr>
+                    <td style="text-align: center;"><font size="4">{{ row }}</font></td>
+                    <td style="text-align: center;"><font size="4">{{ dictionary[row] }}</font></td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <p>&nbsp;</p>
+</body>
+</html>
+
+
+
+<script>
+    function showMessage(messageId) {
+        var messageElement = document.getElementById(messageId);
+
+        // Переключаем цвет элемента
+        messageElement.getElementsByTagName('font')[0].color = 'black';
+
+        // Устанавливаем таймер на 3 секунды
+        setTimeout(function() {
+            // Возвращаем цвет обратно через атрибут color
+            messageElement.getElementsByTagName('font')[0].color = 'white';
+        }, 3000);
+    }
+</script>
 
