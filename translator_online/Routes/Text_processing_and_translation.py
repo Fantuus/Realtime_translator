@@ -1,6 +1,7 @@
-from Config.data import IAM_TOKEN, folder_id
+from translator_online.Config.data import IAM_TOKEN, folder_id
 import json
 import requests
+import re
 
 def from_recognized_text_to_json(file_path, x):
     file_path = 'output.json'
@@ -31,6 +32,7 @@ def only_one_word(data, x):
     return words_in_line[ind_res][1]
 
 def translate_text(text):
+
     target_language = 'ru'
     texts = [text]
 
@@ -53,3 +55,10 @@ def translate_text(text):
     dict_after_translate = json.loads(response.text)
     text = dict_after_translate['translations'][0]['text']
     return text
+
+
+
+def only_lower_english(input_string):
+    clear_string = re.sub(r'[^a-z ]', '', input_string.lower())
+    clear_string = clear_string.strip()
+    return clear_string

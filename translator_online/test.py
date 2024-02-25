@@ -1,12 +1,11 @@
-class A():
-    def __init__(self):
-        self.b = 123
-    def aa(self):
-        print('0')
-        aaa(self)
-def aaa(self):
-    print('1')
-    print(self.b)
+from flask import Flask, render_template
 
-var = A()
-var.aa()
+app = Flask(__name__)
+
+@app.route('/')
+def index():
+    return 'hello'
+    # return render_template('example.html')
+
+if __name__ == '__main__':
+    app.run(debug=True)

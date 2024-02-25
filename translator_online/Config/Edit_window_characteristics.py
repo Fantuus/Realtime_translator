@@ -1,6 +1,6 @@
 import json
 import tkinter as tk
-from Config.data import recognition_width, recognition_height, calibration_width_start, calibration_height_start
+from translator_online.Config.data import recognition_width, recognition_height, calibration_width_start, calibration_height_start
 
 file_path = 'window_characteristics.json'
 def load_dictionary(file_path):

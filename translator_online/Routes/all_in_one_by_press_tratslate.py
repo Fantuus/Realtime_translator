@@ -1,9 +1,9 @@
 import pyautogui
 import threading
-from Routes.Text_recognition import OCR
-from Routes.Text_processing_and_translation import from_recognized_text_to_json, translate_text
-from Dictionary.Edit_dictionary import add_pair_words, already_translated_before, values_from_dictionary, old_world_to_the_end_of_dictionary
-from Config.Edit_window_characteristics import auto_calibration, get_recognition_width_height, get_recognition_x_0_y_0
+from translator_online.Routes.Text_recognition import OCR
+from translator_online.Routes.Text_processing_and_translation import from_recognized_text_to_json, translate_text, only_lower_english
+from translator_online.Dictionary.Edit_dictionary import add_pair_words, already_translated_before, values_from_dictionary, old_world_to_the_end_of_dictionary
+from translator_online.Config.Edit_window_characteristics import auto_calibration, get_recognition_width_height, get_recognition_x_0_y_0
 
 def translate(app, file_path_chararter, file_path_screen, file_path_dictionary, wind):
     auto_calibration(app, file_path_chararter) #Если это самый первый запуск
@@ -20,6 +20,9 @@ def translate(app, file_path_chararter, file_path_screen, file_path_dictionary, 
     app.logger.info('Начинается обработка всего распознанного теста')
     text_value = from_recognized_text_to_json(file_json_output_path, x - (x - recognition_width // 2))
     # print('\ntext_value:  ', text_value)
+
+    app.logger.info('Начинается очистка текста')
+    text_value = only_lower_english(text_value)
 
     translated_text = already_translated_before(text_value, file_path_dictionary)
     need_translate = True

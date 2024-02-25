@@ -2,7 +2,7 @@ import tkinter as tk
 from PIL import Image, ImageTk
 from pynput import keyboard
 import pyautogui
-from Config.Edit_window_characteristics import get_calibration_w_h_x_0_y_0, save_new_calibration
+from translator_online.Config.Edit_window_characteristics import get_calibration_w_h_x_0_y_0, save_new_calibration
 
 
 class Calibrat():

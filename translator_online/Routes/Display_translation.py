@@ -1,6 +1,6 @@
 import tkinter as tk
 import pyautogui
-from Config.Edit_window_characteristics import get_recognition_x_0_y_0, save_recognition_x_0_y_0
+from translator_online.Config.Edit_window_characteristics import get_recognition_x_0_y_0, save_recognition_x_0_y_0
 from pympler import asizeof
 
 class Window():

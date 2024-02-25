@@ -1,7 +1,7 @@
 import base64
 import requests
 import json
-from Config.data import IAM_TOKEN, folder_id
+from translator_online.Config.data import IAM_TOKEN, folder_id
 from flask import current_app
 
 def some_function(app):

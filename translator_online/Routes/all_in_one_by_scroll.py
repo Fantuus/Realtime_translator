@@ -1,6 +1,6 @@
-from Dictionary.Edit_dictionary import values_from_dictionary
+from translator_online.Dictionary.Edit_dictionary import values_from_dictionary
 import threading
-from Routes.Display_translation import bool_cursor_inside_window
+from translator_online.Routes.Display_translation import bool_cursor_inside_window
 def change_word_by_scroll(app, file_path_dictionary, wind, dy):
     if wind.label != None:
         if bool_cursor_inside_window(wind):

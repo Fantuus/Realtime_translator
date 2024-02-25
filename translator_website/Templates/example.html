@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Flask App</title>
+</head>
+<body>
+    <form action="/process_form" method="post">
+        <p align="center">
+            <input name="add_word" type="text" placeholder="English">
+            <button type="submit" name="action" value="add">Add</button>
+            &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+            <input name="delete_word" type="text" placeholder="English">
+            <button type="submit" name="action" value="delete">Delete</button>
+        </p>
+    </form>
+    <table align="center" border="1" cellpadding="10" cellspacing="3" style="width: 400px">
+        <thead>
+            <tr>
+                <th scope="col"><font size="5">English</font></th>
+                <th scope="col"><font size="5">Русский</font></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in dictionary %}
+                <tr>
+                    <td style="text-align: center;"><font size="4">{{ row }}</font></td>
+                    <td style="text-align: center;"><font size="4">{{ dictionary[row] }}</font></td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <p>&nbsp;</p>
+</body>
+</html>
