@@ -7,17 +7,24 @@
 </head>
 <body>
     <form action="/process_form" method="post">
-
+        <p align="center"><font size="5">Всего слов: {{len_dict}}&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+            <font style="background-color:#33ff66;">Добавить слово</font>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+            <font style="background-color:#ff6666;">Удалить слово</font>&nbsp; &nbsp; &nbsp; &nbsp;&nbsp;</font>&nbsp; &nbsp;&nbsp;
+            <button type="submit" name="action" value="training" >Тренировка</button>
+        </p>
         <p align="center">
             <input name="add_word" type="text" placeholder="English">
-            <button type="submit" name="action" value="add" onclick="showMessage('addMessage')">Add</button>
+            <button type="submit" name="action" value="add" >Добавить</button>
             &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
             <input name="delete_word" type="text" placeholder="English">
-            <button type="submit" name="action" value="delete" onclick="showMessage('deleteMessage')">Delete</button>
+            <button type="submit" name="action" value="delete">Удалить</button>
         </p>
-        <p id="addMessage" align="center"><font size="4" color="white">Слово добавлено</font></p>
     </form>
     <table align="center" border="1" cellpadding="10" cellspacing="3" style="width: 400px">
+        <colgroup>
+            <col width="50%">
+            <col width="50%">
+        </colgroup>
         <thead>
             <tr>
                 <th scope="col"><font size="5">English</font></th>
@@ -34,23 +41,11 @@
         </tbody>
     </table>
     <p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
 </body>
 </html>
 
 
 
-<script>
-    function showMessage(messageId) {
-        var messageElement = document.getElementById(messageId);
-
-        // Переключаем цвет элемента
-        messageElement.getElementsByTagName('font')[0].color = 'black';
-
-        // Устанавливаем таймер на 3 секунды
-        setTimeout(function() {
-            // Возвращаем цвет обратно через атрибут color
-            messageElement.getElementsByTagName('font')[0].color = 'white';
-        }, 3000);
-    }
-</script>
 

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+        .active {
+            background-color: #98FB98; /* Цвет для кнопок */
+        }
+    </style>
+  </head>
+  <body>
+    <div class="button-pairs">
+      <div class="button-pair" style="text-align: center;">
+        <p>&nbsp;</p>
+        <button class="key-button" name="{{ show_now[0][0][1] }}" style="width: 200px; height: 70px; vertical-align: middle; font-size: 18px;">{{ show_now[0][0][0] }}</button>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        <button class="value-button" name="{{ show_now[1][0][1] }}" style="width: 200px; height: 70px; vertical-align: middle; font-size: 18px;">{{ show_now[1][0][0] }}</button>
+      </div>
+      <p></p>
+      <div class="button-pair" style="text-align: center;">
+        <button class="key-button" name="{{ show_now[0][1][1] }}" style="width: 200px; height: 70px; vertical-align: middle; font-size: 18px;">{{ show_now[0][1][0] }}</button>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        <button class="value-button" name="{{ show_now[1][1][1] }}" style="width: 200px; height: 70px; vertical-align: middle; font-size: 18px;">{{ show_now[1][1][0] }}</button>
+      </div>
+      <p></p>
+      <div class="button-pair" style="text-align: center;">
+        <button class="key-button" name="{{ show_now[0][2][1] }}" style="width: 200px; height: 70px; vertical-align: middle; font-size: 18px;">{{ show_now[0][2][0] }}</button>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        <button class="value-button" name="{{ show_now[1][2][1] }}" style="width: 200px; height: 70px; vertical-align: middle; font-size: 18px;">{{ show_now[1][2][0] }}</button>
+      </div>
+      <p></p>
+      <div class="button-pair" style="text-align: center;">
+        <button class="key-button" name="{{ show_now[0][3][1] }}" style="width: 200px; height: 70px; vertical-align: middle; font-size: 18px;">{{ show_now[0][3][0] }}</button>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        <button class="value-button" name="{{ show_now[1][3][1] }}" style="width: 200px; height: 70px; vertical-align: middle; font-size: 18px;">{{ show_now[1][3][0] }}</button>
+      </div>
+      <p></p>
+      <div class="button-pair" style="text-align: center;">
+        <button class="key-button" name="{{ show_now[0][4][1] }}" style="width: 200px; height: 70px; vertical-align: middle; font-size: 18px;">{{ show_now[0][4][0] }}</button>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        <button class="value-button" name="{{ show_now[1][4][1] }}" style="width: 200px; height: 70px; vertical-align: middle; font-size: 18px;">{{ show_now[1][4][0] }}</button>
+      </div>
+      <p>&nbsp;</p>
+      <p align="center"><font size="5">Найдено пар: {{ ready }} </font></p>
+      <p>&nbsp;</p>
+      <form action="/">
+        <p align="center">
+            <button type="submit" name="action" value="back" style="width: 100px; height: 50px;">Закончить тренировку</button>
+        </p>
+    </form>
+
+    </div>
+  </body>
+</html>
+
+<script>
+  // Получаем все кнопки, содержащиеся в документе
+  const keyButtons = document.querySelectorAll(".key-button");
+  const valueButtons = document.querySelectorAll(".value-button");
+
+  // Устанавливаем состояние кнопок как неактивные
+  function resetActiveButtons() {
+    keyButtons.forEach((btn) => btn.classList.remove("active"));
+    valueButtons.forEach((btn) => btn.classList.remove("active"));
+  }
+
+  let activeKeyIndex = null; // Переменная, содержащая индекс последней нажатой кнопки
+
+  keyButtons.forEach((keyButton, index) => {
+    keyButton.addEventListener("click", function () {
+      const id = keyButton.name; // Получаем id нажатой кнопки
+      console.log("Key Button Id:", id);
+      const alreadyActive = keyButton.classList.contains("active");
+
+      // Сброс состояния всех кнопок, если кликнули по кнопке-ключу
+      resetActiveButtons();
+
+      // Переключение состояния нажатой кнопки на "активное"
+      if (!alreadyActive) {
+        keyButton.classList.add("active");
+        activeKeyIndex = id; // Запись индекса нажатой кнопки
+      } else {
+        activeKeyIndex = null; // Сброс
+      }
+    });
+  });
+
+  // Add click event listener to value buttons
+  valueButtons.forEach((valueButton, index) => {
+    valueButton.addEventListener("click", function () {
+      const id = valueButton.name; // Получаем id нажатой кнопки
+      console.log("Value Button Id:", id);
+      // Кнопка, содержащая значение становится активной при нажатии на неё только
+      // при условии, что была нажата сопряжённая по ключу кнопка
+      if (id === activeKeyIndex) {
+        //keyButtons[id].classList.add("active");
+        valueButton.classList.add("active");
+
+
+
+        const postData = () => {
+          const url = 'http://127.0.0.1:5000/training';
+          const data = { 'del_ind' : [activeKeyIndex, id] };
+
+          const xhr = new XMLHttpRequest();
+          xhr.open('POST', url, true);
+          xhr.setRequestHeader('Content-Type', 'application/json');
+
+          xhr.onreadystatechange = function () {
+              if (xhr.readyState === 4) {
+                  if (xhr.status === 200) {
+                      console.log("Hello, PyCharm Terminal!");
+                      window.location.reload();
+                  } else {
+                      console.error('HTTP error! Status:', xhr.status);
+                  }
+              }
+          };
+
+          xhr.send(JSON.stringify(data));
+      };
+      // Вызываем функцию для отправки данных
+      postData();
+
+
+
+
+      }
+    });
+  });
+</script>
+
+
+
+

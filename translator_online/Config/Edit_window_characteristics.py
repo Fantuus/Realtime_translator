@@ -28,7 +28,7 @@ def auto_calibration(app, file_path, forcibly=False):
         wind_charac["translate"]["window_y_0"] = screen_height*2//5
         wind_charac["calibration"]["calibration_width_start"] = calibration_width_start
         wind_charac["calibration"]["calibration_height_start"] = calibration_height_start
-        wind_charac["calibration"]["window_x_0"] = screen_width*7//8
+        wind_charac["calibration"]["window_x_0"] = screen_width*1//8
         wind_charac["calibration"]["window_y_0"] = screen_height*1//4
         save_dictionary(wind_charac, file_path)
         app.logger.info('Автокалибровка закончена')

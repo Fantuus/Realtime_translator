@@ -41,7 +41,7 @@ def translate(app, file_path_chararter, file_path_screen, file_path_dictionary, 
     thread_window.start()
 
 
-    if text_value != "Ошибка распознования  ":
+    if (text_value != "Ошибка распознования  ") and (translated_text != "Ошибка распознования  "):
         app.logger.info('Начинается добавление в словарь')
         add_pair_words(text_value, translated_text, file_path_dictionary)
 

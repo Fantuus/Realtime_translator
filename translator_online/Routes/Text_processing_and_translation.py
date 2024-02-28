@@ -21,18 +21,22 @@ def from_recognized_text_to_json(file_path, x):
 def only_one_word(data, x):
     ind_res = -1
     words_in_line = []
-    for i in data['result']['textAnnotation']['blocks'][-1]['lines'][0]['words']:
-        x_new = i["boundingBox"]['vertices'][0]['x']
-        word_new = i["text"]
-        if int(x_new) < x:
-            ind_res += 1
-        words_in_line.append([x_new, word_new])
-    if ind_res == -1:
-        ind_res = 0
-    return words_in_line[ind_res][1]
+    try:
+        for i in data['result']['textAnnotation']['blocks'][-1]['lines'][0]['words']:
+            x_new = i["boundingBox"]['vertices'][0]['x']
+            word_new = i["text"]
+            if int(x_new) < x:
+                ind_res += 1
+            words_in_line.append([x_new, word_new])
+        if ind_res == -1:
+            ind_res = 0
+        return words_in_line[ind_res][1]
+    except IndexError:
+        return "Ошибка распознования  "
 
 def translate_text(text):
-
+    if text == "":
+        return "Ошибка распознования  "
     target_language = 'ru'
     texts = [text]
 

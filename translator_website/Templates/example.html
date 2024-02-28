@@ -6,21 +6,23 @@
     <title>Your Flask App</title>
 </head>
 <body>
-    <form action="/process_form" method="post">
-        <p align="center"><font size="5">Всего слов: {{len_dict}}&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
-            <font style="background-color:#33ff66;">Добавить слово</font>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
-            <font style="background-color:#ff6666;">Удалить слово</font>&nbsp; &nbsp; &nbsp; &nbsp;&nbsp;</font>&nbsp; &nbsp;&nbsp;
-            <input name="training" type="button" value="Тренировка">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp;
+    <form action="/preparation_for_training">
+        <p align="center"><font size="5">Всего слов: {{len_dict}}&nbsp; &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            <font style="background-color:#33ff66;">Добавить слово</font>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            <font style="background-color:#ff6666;">Удалить слово</font>&nbsp; &nbsp; &nbsp; &nbsp;&nbsp;</font>&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            <button type="submit" name="action" value="training" style="width: 100px; height: 30px;">Тренировка</button>
         </p>
+    </form>
+    <form action="/process_form" method="post">
         <p align="center">
-            <input name="add_word" type="text" placeholder="English">
+            <input name="add_word" type="text" autocomplete="off" placeholder="English">
             <button type="submit" name="action" value="add" >Добавить</button>
             &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
-            <input name="delete_word" type="text" placeholder="English">
+            <input name="delete_word" type="text" autocomplete="off" placeholder="English">
             <button type="submit" name="action" value="delete">Удалить</button>
         </p>
     </form>
-    <table align="center" border="1" cellpadding="10" cellspacing="3" style="width: 400px">
+    <table align="center" border="1" cellpadding="20" cellspacing="3" style="width: 450px">
         <colgroup>
             <col width="50%">
             <col width="50%">
@@ -41,6 +43,8 @@
         </tbody>
     </table>
     <p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
 </body>
 </html>
 
