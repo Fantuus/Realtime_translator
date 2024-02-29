@@ -1,29 +1,17 @@
 import random
 from translator_online.Dictionary.Edit_dictionary import load_dictionary
-class Training():
+from translator_website.data import file_path_dictionary
 
+
+class Training():
     def __init__(self):
-        self.file_path_dictionary = '../translator_online/Dictionary/En-Ru_dictionary.json'
+        self.file_path_dictionary = file_path_dictionary
         self.dictionary = None
         self.count_pairs = None
         self.is_training = False
         self.ready = 0
         self.max_show_now = 5
         self.el_in_big_group = 8
-
-    # def finding_pair(show_now):
-    #     attempt = 0
-    #     while True:
-    #         attempt += 1
-    #         if attempt == 500:
-    #             return None, None
-    #         ind_key = random.randint(0,len(show_now[0])-1)
-    #         ind_val = random.randint(0, len(show_now[1])-1)
-    #         key = show_now[0][ind_key][0]
-    #         val = show_now[1][ind_val][0]
-    #         if dictionary[key] == val:
-    #             print(key, val, attempt)
-    #             return ind_key, ind_val
 
 
     def form_queue(self, len_dict):
@@ -54,6 +42,7 @@ class Training():
             random.shuffle(vrem_val_group)
             self.key_list.extend(vrem_key_group)
             self.val_list.extend(vrem_val_group)
+
 
     def first_show(self):
         self.is_training = True
@@ -95,23 +84,4 @@ class Training():
                 self.show_now[1][change_ind_val] = ['', -2]
 
 
-
-# if len(key_list) < max_show_now:
-#
-# print('\n\nSTART')
-# for i in range(len(dictionary)):
-#     print()
-#     print(show_now)
-#     ind_key, ind_val = finding_pair(show_now)
-#     if ind_key == None:
-#         break
-#     if len(key_list) > 0:
-#         show_now[0][ind_key] = key_list[0]
-#         show_now[1][ind_val] = val_list[0]
-#         del key_list[0]
-#         del val_list[0]
-#     else:
-#         del show_now[0][ind_key]
-#         del show_now[1][ind_val]
-# print(show_now)
-
+train = Training()

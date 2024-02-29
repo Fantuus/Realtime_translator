@@ -1,1 +1,1 @@
-{"need_auto_calibration_x_0_y_0": "no", "translate": {"recognition_width": 779, "recognition_height": 137, "window_x_0": 1152, "window_y_0": 672}, "calibration": {"calibration_width_start": 100, "calibration_height_start": 25, "window_x_0": 200, "window_y_0": 225}}
+{"need_auto_calibration_x_0_y_0": "yes", "translate": {"recognition_width": 200, "recognition_height": 50, "window_x_0": 1200, "window_y_0": 360}, "calibration": {"calibration_width_start": 100, "calibration_height_start": 25, "window_x_0": 200, "window_y_0": 225}}
