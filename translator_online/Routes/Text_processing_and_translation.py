@@ -2,6 +2,7 @@ from translator_online.Config.data import IAM_TOKEN, folder_id
 import json
 import requests
 import re
+from googletrans import Translator
 
 def from_recognized_text_to_json(file_path, x):
     file_path = 'output.json'
@@ -55,7 +56,7 @@ def translate_text(text):
                              json=body,
                              headers=headers
                              )
-
+    print(response.text)
     dict_after_translate = json.loads(response.text)
     text = dict_after_translate['translations'][0]['text']
     return text
@@ -66,3 +67,9 @@ def only_lower_english(input_string):
     clear_string = re.sub(r'[^a-z ]', '', input_string.lower())
     clear_string = clear_string.strip()
     return clear_string
+
+
+def translate_en_to_ru_free(text: str) -> str:
+    translator = Translator()
+    result = translator.translate(text, src='en', dest='ru')
+    return result.text

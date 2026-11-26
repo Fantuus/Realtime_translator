@@ -13,8 +13,10 @@ def save_dictionary(dictionary, file_path):
 
 def add_pair_words(key, value, file_path):
     en_ru_dict = load_dictionary(file_path)
-    en_ru_dict[key] = value
-    save_dictionary(en_ru_dict, file_path)
+    new_en_ru_dict = {}
+    new_en_ru_dict[key] = value
+    new_en_ru_dict.update(en_ru_dict)
+    save_dictionary(new_en_ru_dict, file_path)
 
 
 def del_pair_words(key, file_path):

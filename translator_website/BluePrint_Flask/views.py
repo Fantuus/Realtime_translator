@@ -2,7 +2,7 @@ from flask import Blueprint, render_template, request, current_app
 from data import file_path_dictionary    #from main
 from for_training import train           #from main
 from translator_online.Dictionary.Edit_dictionary import load_dictionary, add_pair_words, del_pair_words
-from translator_online.Routes.Text_processing_and_translation import translate_text
+from translator_online.Routes.Text_processing_and_translation import translate_text, translate_en_to_ru_free
 from translator_online.Routes.Text_processing_and_translation import only_lower_english
 
 
@@ -21,7 +21,8 @@ def index():
             if add_word_en == "":
                 print_add = "Некорректный ввод"
             else:
-                translated_word = translate_text(add_word_en)
+                # translated_word = translate_text(add_word_en)
+                translated_word = translate_en_to_ru_free(add_word_en)
                 add_pair_words(add_word_en, translated_word, file_path_dictionary)
                 print_add = f'Добавлено: {add_word_en} - {translated_word}'
             current_app.logger.info(print_add)
