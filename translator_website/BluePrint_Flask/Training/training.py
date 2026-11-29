@@ -1,5 +1,5 @@
 from flask import Blueprint, render_template, request, current_app
-from for_training import train                   #from main
+from translator_website.for_training import train                   #from main
 
 
 training_blueprint = Blueprint("training", __name__)

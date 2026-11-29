@@ -3,8 +3,30 @@
   <head>
     <meta charset="UTF-8" />
     <style>
+        :root {
+            --bg:           #1e1f22;
+            --text:         #dfe1e5;
+            --btn-bg:       #2b2d30;
+            --btn-border:   #43454a;
+            --btn-hover:    #393b40;
+            --active-bg:    #264509;
+            --active-text:  #ffffff;
+        }
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+        }
+        button {
+            background-color: var(--btn-bg);
+            color: var(--text);
+            border: 1px solid var(--btn-border);
+        }
+        button:hover {
+            background-color: var(--btn-hover);
+        }
         .active {
-            background-color: #98FB98; /* Цвет для кнопок */
+            background-color: var(--active-bg) !important;
+            color: var(--active-text) !important;
         }
     </style>
   </head>
@@ -129,7 +151,3 @@
     });
   });
 </script>
-
-
-
-

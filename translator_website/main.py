@@ -1,7 +1,7 @@
 from flask import Flask
-from BluePrint_Flask.views import index_blueprint
-from BluePrint_Flask.Training.preparation import preparation_for_training_blueprint
-from BluePrint_Flask.Training.training import training_blueprint
+from translator_website.BluePrint_Flask.views import index_blueprint
+from translator_website.BluePrint_Flask.Training.preparation import preparation_for_training_blueprint
+from translator_website.BluePrint_Flask.Training.training import training_blueprint
 
 
 app = Flask(__name__)

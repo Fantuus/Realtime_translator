@@ -1,6 +1,6 @@
 from flask import Blueprint, render_template, current_app
-from data import file_path_dictionary    #from main
-from for_training import train                   #from main
+from translator_website.data import file_path_dictionary    #from main
+from translator_website.for_training import train                   #from main
 from translator_online.Dictionary.Edit_dictionary import load_dictionary
 
 

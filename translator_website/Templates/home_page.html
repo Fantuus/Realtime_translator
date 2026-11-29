@@ -4,12 +4,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Your Flask App</title>
+    <style>
+        :root {
+            --bg:     #1e1f22;
+            --text:   #dfe1e5;
+            --panel:  #2b2d30;
+            --border: #43454a;
+        }
+        body { background: var(--bg); color: var(--text); }
+        input, button { background: var(--panel); color: var(--text); border: 1px solid var(--border); }
+        table, th, td { background: var(--panel); color: var(--text); border-color: var(--border); }
+    </style>
 </head>
 <body>
     <form action="/preparation_for_training">
         <p align="center"><font size="5">Всего слов: {{len_dict}}&nbsp; &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-            <font style="background-color:#33ff66;">Добавить слово</font>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-            <font style="background-color:#ff6666;">Удалить слово</font>&nbsp; &nbsp; &nbsp; &nbsp;&nbsp;</font>&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            <font >Добавить слово</font>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            <font >Удалить слово</font>&nbsp; &nbsp; &nbsp; &nbsp;&nbsp;</font>&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
             <button type="submit" name="action" value="training" style="width: 100px; height: 30px;">Тренировка</button>
         </p>
     </form>
@@ -36,8 +47,8 @@
         <tbody>
             {% for row in dictionary %}
                 <tr>
-                    <td style="text-align: center;"><font size="4">{{ row }}</font></td>
-                    <td style="text-align: center;"><font size="4">{{ dictionary[row] }}</font></td>
+                    <td style="text-align: center;"><font size="5">{{ row }}</font></td>
+                    <td style="text-align: center;"><font size="5">{{ dictionary[row] }}</font></td>
                 </tr>
             {% endfor %}
         </tbody>
@@ -47,7 +58,3 @@
 <p>&nbsp;</p>
 </body>
 </html>
-
-
-
-

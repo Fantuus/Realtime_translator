@@ -1,6 +1,6 @@
 from flask import Blueprint, render_template, request, current_app
-from data import file_path_dictionary    #from main
-from for_training import train           #from main
+from translator_website.data import file_path_dictionary    #from main
+from translator_website.for_training import train           #from main
 from translator_online.Dictionary.Edit_dictionary import load_dictionary, add_pair_words, del_pair_words
 from translator_online.Routes.Text_processing_and_translation import translate_text, translate_en_to_ru_free
 from translator_online.Routes.Text_processing_and_translation import only_lower_english
